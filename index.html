@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简介</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#b5d9dc',
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            text: '#f1f5f9'
+                        },
+                        light: {
+                            bg: '#f8fafc',
+                            card: '#ffffff',
+                            text: '#1e293b'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'scale-in': 'scaleIn 0.6s ease-out forwards',
+                        'pulse-soft': 'pulseSoft 2s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' }
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(181, 217, 220, 0.4)' },
+                            '50%': { boxShadow: '0 0 0 10px rgba(181, 217, 220, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light-bg text-light-text dark:bg-dark-bg dark:text-dark-text transition-colors duration-300">
+    <button id="theme-toggle" class="fixed top-4 right-4 z-50 p-3 rounded-full bg-white/80 dark:bg-dark-card shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+        <i class="fas fa-moon dark:hidden text-gray-700"></i>
+        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+    </button>
+
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-white/60 dark:bg-dark-bg/60 backdrop-blur-md transition-all duration-300" id="navbar">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-center gap-8">
+            <a href="#hero" class="nav-link text-sm font-medium hover:text-primary transition-colors duration-200">首页</a>
+            <a href="#about" class="nav-link text-sm font-medium hover:text-primary transition-colors duration-200">关于</a>
+            <a href="#skills" class="nav-link text-sm font-medium hover:text-primary transition-colors duration-200">技能</a>
+            <a href="#contact" class="nav-link text-sm font-medium hover:text-primary transition-colors duration-200">联系</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 pt-24 pb-12">
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center py-12">
+            <div class="avatar-container mb-8">
+                <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl animate-pulse-soft">
+                    <img src="avatar.jpg.jpg" alt="头像" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <h1 class="text-3xl md:text-4xl font-bold text-center mb-4 animate-slide-up" style="animation-delay: 0.2s;">李雨涵</h1>
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 text-center mb-8 animate-slide-up" style="animation-delay: 0.4s;">
+                软件工程在读 / AI爱好者 / 音乐鉴赏家
+            </p>
+            
+            <div class="flex gap-4 animate-fade-in" style="animation-delay: 0.6s;">
+                <a href="#about" class="px-6 py-3 bg-primary text-white rounded-full hover:bg-primary/90 transition-all duration-300 hover:shadow-lg hover:shadow-primary/30">
+                    了解更多
+                </a>
+                <a href="#contact" class="px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-full hover:border-primary hover:text-primary transition-all duration-300">
+                    联系我
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 opacity-0">
+            <div class="bg-white dark:bg-dark-card rounded-2xl p-8 md:p-12 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-user mr-3 text-primary"></i>
+                    关于我
+                </h2>
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                    我是一名软件工程专业的在读学生，对人工智能和前端开发充满热情。平时喜欢写代码、折腾项目，也会在学习之余探索AI相关的新技术。希望未来能在AI算法领域深耕，用代码实现更多有趣的想法。
+                </p>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 opacity-0">
+            <h2 class="text-2xl font-bold mb-8 flex items-center">
+                <i class="fas fa-code mr-3 text-primary"></i>
+                技能
+            </h2>
+            <div class="flex flex-wrap gap-4">
+                <span class="skill-tag px-5 py-2.5 bg-primary/20 text-slate-800 dark:text-white rounded-full text-sm font-semibold hover:bg-primary/40 transition-all duration-300 hover:scale-105">
+                    JavaScript
+                </span>
+                <span class="skill-tag px-5 py-2.5 bg-primary/20 text-slate-800 dark:text-white rounded-full text-sm font-semibold hover:bg-primary/40 transition-all duration-300 hover:scale-105">
+                    React
+                </span>
+                <span class="skill-tag px-5 py-2.5 bg-primary/20 text-slate-800 dark:text-white rounded-full text-sm font-semibold hover:bg-primary/40 transition-all duration-300 hover:scale-105">
+                    Node.js
+                </span>
+                <span class="skill-tag px-5 py-2.5 bg-primary/20 text-slate-800 dark:text-white rounded-full text-sm font-semibold hover:bg-primary/40 transition-all duration-300 hover:scale-105">
+                    TypeScript
+                </span>
+                <span class="skill-tag px-5 py-2.5 bg-primary/20 text-slate-800 dark:text-white rounded-full text-sm font-semibold hover:bg-primary/40 transition-all duration-300 hover:scale-105">
+                    Python
+                </span>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 opacity-0">
+            <div class="bg-white dark:bg-dark-card rounded-2xl p-8 md:p-12 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <h2 class="text-2xl font-bold mb-8 flex items-center">
+                    <i class="fas fa-envelope mr-3 text-primary"></i>
+                    联系方式
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <a href="mailto:3287161046@qq.com" class="contact-item flex items-center justify-center gap-3 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-dark-bg transition-colors duration-300 group">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                            <i class="fas fa-envelope text-primary"></i>
+                        </div>
+                        <span class="text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors duration-300">邮箱</span>
+                    </a>
+                    
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-item flex items-center justify-center gap-3 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-dark-bg transition-colors duration-300 group">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                            <i class="fab fa-github text-primary"></i>
+                        </div>
+                        <span class="text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors duration-300">GitHub</span>
+                    </a>
+                    
+                    <a href="#" class="contact-item flex items-center justify-center gap-3 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-dark-bg transition-colors duration-300 group">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-300">
+                            <i class="fab fa-weixin text-primary"></i>
+                        </div>
+                        <span class="text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors duration-300">微信</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8 text-center text-gray-500 dark:text-gray-500 text-sm">
+        <p>&copy; 2024 李雨涵. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
